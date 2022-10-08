@@ -15,3 +15,5 @@
 ## 2022-10-08
 - AQI is NOT pm2.5. it's max of sub-indices (CPCB breakpoints). my PM2.5 sub-index is below the AQI on most days,
   PM10 only explains 0-22% of days. probably different averaging in the dataset. -> forecast concentration only.
+- forecast at 18:00 on D for mean of D+1. D is not finished at 18:00 -> lag1 = D-1 (assuming D-1 is published by then).
+- persistence (y(D+1) = y(D-1)) on 2018-01-01..2020-06-29: Chennai 14.65, Delhi 34.62, Lucknow 30.8 MAE
