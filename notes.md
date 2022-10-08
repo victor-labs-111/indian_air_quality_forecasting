@@ -11,3 +11,7 @@
 - coverage 2015-2017: Delhi .98, Lucknow .87, Chennai .86, Hyderabad .85, Bengaluru .83, rest < .5
   -> Delhi, Lucknow, Chennai. Hyderabad = unseen city later?
 - Delhi 3-5 stations until 2017, 32-37 from 2018 (!!). "city" = different monitors over time.
+
+## 2022-10-08
+- AQI is NOT pm2.5. it's max of sub-indices (CPCB breakpoints). my PM2.5 sub-index is below the AQI on most days,
+  PM10 only explains 0-22% of days. probably different averaging in the dataset. -> forecast concentration only.
