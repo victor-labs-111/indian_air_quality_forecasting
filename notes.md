@@ -23,3 +23,5 @@
 ## 2022-10-09
 - refit every month (expanding window), only with targets published before the refit day.
   Chennai 15.48, Delhi 31.95, Lucknow 28.47. Chennai still worse than persistence. Delhi about the same as one fit.
+- seasonal average baseline = mean of earlier years within +-15 days of the target day-of-year (only data
+  before the issue day). also as a feature (clim). seasonal avg alone is worse than persistence everywhere.
