@@ -19,3 +19,7 @@
 - persistence (y(D+1) = y(D-1)) on 2018-01-01..2020-06-29: Chennai 14.65, Delhi 34.62, Lucknow 30.8 MAE
 - lightgbm, trained once on everything before 2018: Delhi 31.86, Lucknow 28.84 (better than persistence),
   Chennai 15.78 (worse!). results/metrics.csv
+
+## 2022-10-09
+- refit every month (expanding window), only with targets published before the refit day.
+  Chennai 15.48, Delhi 31.95, Lucknow 28.47. Chennai still worse than persistence. Delhi about the same as one fit.

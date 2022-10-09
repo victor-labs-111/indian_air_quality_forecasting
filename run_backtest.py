@@ -9,7 +9,7 @@ panel = data.daily_panel(CITIES)
 feats = features.build(panel)
 print(feats.shape)
 
-test = backtest.split_test(feats, CITIES, "2018-01-01", "2020-06-29")
+test = backtest.rolling(feats, CITIES, "2018-01-01", "2020-06-29")
 test["persistence"] = features.persistence(test)
 test = test[test.y.notna() & test.persistence.notna()]
 

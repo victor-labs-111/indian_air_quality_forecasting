@@ -15,9 +15,22 @@ def fit(train):
     return m
 
 
-def split_test(feats, cities, split, end):
-    train = feats[feats.City.isin(cities) & (feats.target_date < split)]
-    test = feats[feats.City.isin(cities) & feats.origin.between(split, end)].copy()
-    model = fit(train)
-    test["pred"] = model.predict(test[FEATURES])
+# def split_test(feats, cities, split, end):
+#     train = feats[feats.City.isin(cities) & (feats.target_date < split)]
+#     test = feats[feats.City.isin(cities) & feats.origin.between(split, end)].copy()
+#     model = fit(train)
+#     test["pred"] = model.predict(test[FEATURES])
+#     return test
+
+
+def rolling(feats, cities, start, end):
+    """refit at the start of every month. only targets that were already
+    published at the refit day are used (target_date <= refit day - 1)"""
+    test = feats[feats.City.isin(cities) & feats.origin.between(start, end)].copy()
+    test["pred"] = np.nan
+    for month, idx in test.groupby(test.origin.dt.to_period("M")).groups.items():
+        refit_origin = month.start_time
+        tr = feats[feats.City.isin(cities) & (feats.target_date <= refit_origin - pd.Timedelta(days=1))]
+        model = fit(tr)
+        test.loc[idx, "pred"] = model.predict(test.loc[idx, FEATURES])
     return test
