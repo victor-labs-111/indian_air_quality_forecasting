@@ -25,3 +25,10 @@
   Chennai 15.48, Delhi 31.95, Lucknow 28.47. Chennai still worse than persistence. Delhi about the same as one fit.
 - seasonal average baseline = mean of earlier years within +-15 days of the target day-of-year (only data
   before the issue day). also as a feature (clim). seasonal avg alone is worse than persistence everywhere.
+
+## 2022-10-11
+- BUG: interpolate() before the lags fills a gap with a line to the NEXT value -> at issue time that value
+  doesn't exist. (test years have almost no gaps so the numbers barely moved, but training 2015-17 had lots)
+- now: no filling. last_obs + age_last (days since last value), mean14/28, std7, n_obs28. persistence only if the
+  last value is from D-1..D-3 (MAX_AGE).
+- Chennai 14.98 (still a bit worse than persistence 14.65), Delhi 32.76, Lucknow 28.88
