@@ -32,3 +32,6 @@
 - now: no filling. last_obs + age_last (days since last value), mean14/28, std7, n_obs28. persistence only if the
   last value is from D-1..D-3 (MAX_AGE).
 - Chennai 14.98 (still a bit worse than persistence 14.65), Delhi 32.76, Lucknow 28.88
+
+## 2022-10-12
+- tests: change everything from D on (incl. tomorrow) -> features of origin D must not change. pass.
