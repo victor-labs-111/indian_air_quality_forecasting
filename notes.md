@@ -35,3 +35,7 @@
 
 ## 2022-10-12
 - tests: change everything from D on (incl. tomorrow) -> features of origin D must not change. pass.
+
+## 2022-10-13
+- notebook 02: how much the interpolation leak "helps" persistence right after gaps (2015-17, 96 origins):
+  MAE 28.0 honest vs 17.9 with interpolation. so the leak looks like a 36% improvement that isn't real.

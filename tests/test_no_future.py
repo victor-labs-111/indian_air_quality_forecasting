@@ -48,3 +48,14 @@ def test_persistence_age_limit():
     # origin at index 503: last value at 499 -> age 4 -> no forecast
     assert f.age_last[503] == 4 and np.isnan(pers[503])
     assert f.age_last[502] == 3 and pers[502] == p.pm25[499]
+
+
+def test_climatology_uses_only_earlier_years_and_past():
+    p = fake_panel(gaps=False)
+    p2 = p.copy()
+    p2.loc[p2.Date.dt.year == 2017, "pm25"] = -1000   # same year as the target
+    f1 = features.city_features(p).set_index("origin")
+    f2 = features.city_features(p2).set_index("origin")
+    o = pd.Timestamp("2017-12-01")
+    assert f1.loc[o, "clim"] == pytest.approx(f2.loc[o, "clim"])
+    assert np.isnan(f1.loc[pd.Timestamp("2016-03-01"), "clim"])   # no earlier year yet
