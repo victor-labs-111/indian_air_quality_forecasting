@@ -4,8 +4,11 @@ import pandas as pd
 
 from .features import FEATURES
 
-PARAMS = dict(objective="regression", learning_rate=0.05, n_estimators=300,
-              num_leaves=31, random_state=0, verbose=-1)
+# PARAMS = dict(objective="regression", learning_rate=0.05, n_estimators=300,
+#               num_leaves=31, random_state=0, verbose=-1)
+PARAMS = dict(objective="regression", learning_rate=0.03, n_estimators=400,
+              num_leaves=15, min_child_samples=30, subsample=0.8, subsample_freq=1,
+              colsample_bytree=0.8, random_state=0, verbose=-1, n_jobs=2)
 
 
 def fit(train):

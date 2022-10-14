@@ -39,3 +39,9 @@
 ## 2022-10-13
 - notebook 02: how much the interpolation leak "helps" persistence right after gaps (2015-17, 96 origins):
   MAE 28.0 honest vs 17.9 with interpolation. so the leak looks like a 36% improvement that isn't real.
+
+## 2022-10-14
+- smaller trees (15 leaves, lr .03, 400 trees, subsample .8) + number of stations at D-1 as a feature
+  (Delhi 5 -> 37 stations in 2018). Chennai 14.27 (finally < persistence 14.65), Delhi 30.38, Lucknow 28.05.
+  changed both at once, didn't check which one did it. the params are a guess, not tuned (no validation year -
+  should use 2017 for that if I tune anything).

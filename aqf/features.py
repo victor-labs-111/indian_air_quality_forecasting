@@ -13,7 +13,7 @@ WINDOWS = [3, 7, 14, 28]     # windows ending at D-1
 MAX_AGE = 3                  # persistence needs a value from D-1, D-2 or D-3
 
 FEATURES = ([f"lag{k}" for k in LAGS] + [f"mean{w}" for w in WINDOWS] +
-            ["std7", "last_obs", "age_last", "n_obs28", "clim",
+            ["std7", "last_obs", "age_last", "n_obs28", "clim", "stations_lag1",
              "doy_sin", "doy_cos", "dow"])
 
 
@@ -56,6 +56,7 @@ def city_features(p):
     last_date = p.Date.where(y.notna()).ffill().shift(1)
     f["last_obs"] = known.ffill()
     f["age_last"] = (p.Date - last_date).dt.days
+    f["stations_lag1"] = p.n_stations.shift(1)
     doy = f.target_date.dt.dayofyear
     f["doy_sin"] = np.sin(2 * np.pi * doy / 365.25)
     f["doy_cos"] = np.cos(2 * np.pi * doy / 365.25)
