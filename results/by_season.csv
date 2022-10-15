@@ -1,0 +1,5 @@
+season,n,mae_persistence,rmse_persistence,mae_seasonal_avg,rmse_seasonal_avg,mae_gbm,rmse_gbm,skill_mae_gbm_vs_pers
+monsoon,822.000,14.807,22.513,17.711,23.472,13.612,19.676,0.081
+post_monsoon,366.000,38.677,61.209,43.080,60.258,39.336,58.123,-0.017
+summer,827.000,21.321,30.950,30.159,36.854,18.940,26.023,0.112
+winter,717.000,40.381,56.745,41.994,53.962,34.794,48.509,0.138

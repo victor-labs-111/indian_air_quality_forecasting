@@ -1,0 +1,22 @@
+{
+  "cities": [
+    "Delhi",
+    "Lucknow",
+    "Chennai"
+  ],
+  "origins": [
+    "2018-01-01",
+    "2020-06-29"
+  ],
+  "eligible_origins_main": 2732,
+  "overall_main": {
+    "n": 2732.0,
+    "mae_persistence": 26.688,
+    "rmse_persistence": 42.302,
+    "mae_seasonal_avg": 31.251,
+    "rmse_seasonal_avg": 42.75,
+    "mae_gbm": 24.23,
+    "rmse_gbm": 37.305,
+    "skill_mae_gbm_vs_pers": 0.092
+  }
+}

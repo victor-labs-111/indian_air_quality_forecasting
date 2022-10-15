@@ -7,11 +7,20 @@ What I checked about the files (see notebooks/01_explore.ipynb):
 """
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "raw"
 
 MIN_HOURS = 18  # a day mean from fewer hours than this is not used as a target / input
+
+SEASONS = {12: "winter", 1: "winter", 2: "winter",
+           3: "summer", 4: "summer", 5: "summer",
+           6: "monsoon", 7: "monsoon", 8: "monsoon", 9: "monsoon",
+           10: "post_monsoon", 11: "post_monsoon"}
+
+LOCKDOWN_START = pd.Timestamp("2020-03-25")
+
 
 def load_city_day(cities=None):
     df = pd.read_csv(DATA / "city_day.csv", parse_dates=["Date"])
@@ -61,6 +70,10 @@ def daily_panel(cities):
     p["pm25"] = p.pm25_raw.where(p.n_hours >= MIN_HOURS)
     # last day in the file (2020-07-01) only has the 00:00 hour
     return p.sort_values(["City", "Date"]).reset_index(drop=True)
+
+
+def season(dates):
+    return pd.Series(pd.DatetimeIndex(dates).month, index=getattr(dates, "index", None)).map(SEASONS).values
 
 
 def coverage_table(panel, end="2017-12-31"):

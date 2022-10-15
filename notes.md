@@ -45,3 +45,10 @@
   (Delhi 5 -> 37 stations in 2018). Chennai 14.27 (finally < persistence 14.65), Delhi 30.38, Lucknow 28.05.
   changed both at once, didn't check which one did it. the params are a guess, not tuned (no validation year -
   should use 2017 for that if I tune anything).
+
+## 2022-10-15
+- seasons (IMD style): winter DJF, summer MAM, monsoon JJAS, post-monsoon ON. by target date.
+- eligible origin = target observed AND persistence, seasonal avg and gbm all exist -> all compared on the same
+  origins. 2732 of 2733 (Lucknow misses one target day).
+- winter/post-monsoon MAE 2-4x monsoon in Delhi and Lucknow. gbm no better than persistence in post-monsoon
+  (Delhi) and worse in Lucknow post-monsoon and Chennai summer.
