@@ -1,0 +1,7 @@
+run,City,n,mae_persistence,rmse_persistence,mae_seasonal_avg,rmse_seasonal_avg,mae_gbm,rmse_gbm,skill_mae_gbm_vs_pers
+frozen_2017,Chennai,911.000,14.646,23.443,21.275,26.067,15.610,21.134,-0.066
+frozen_2017,Delhi,911.000,34.616,53.589,38.097,51.291,29.930,45.429,0.135
+frozen_2017,Lucknow,910.000,30.808,44.127,34.384,46.613,32.645,46.724,-0.060
+rolling,Chennai,911.000,14.646,23.443,21.275,26.067,14.270,20.259,0.026
+rolling,Delhi,911.000,34.616,53.589,38.097,51.291,30.378,46.428,0.122
+rolling,Lucknow,910.000,30.808,44.127,34.384,46.613,28.047,40.114,0.090

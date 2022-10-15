@@ -1,8 +1,10 @@
+"""Rolling-origin backtest. Model refit at the first origin of every month with
+the rows whose target day was already published (target_date <= refit origin - 1)."""
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from .features import FEATURES
+from .features import FEATURES, persistence
 
 # PARAMS = dict(objective="regression", learning_rate=0.05, n_estimators=300,
 #               num_leaves=31, random_state=0, verbose=-1)
@@ -18,22 +20,25 @@ def fit(train):
     return m
 
 
-# def split_test(feats, cities, split, end):
-#     train = feats[feats.City.isin(cities) & (feats.target_date < split)]
-#     test = feats[feats.City.isin(cities) & feats.origin.between(split, end)].copy()
-#     model = fit(train)
-#     test["pred"] = model.predict(test[FEATURES])
-#     return test
-
-
-def rolling(feats, cities, start, end):
-    """refit at the start of every month. only targets that were already
-    published at the refit day are used (target_date <= refit day - 1)"""
-    test = feats[feats.City.isin(cities) & feats.origin.between(start, end)].copy()
+def rolling(feats, train_cities, test_cities, start, end, frozen_until=None):
+    """Monthly refits. If frozen_until is given, fit once on targets <= that date
+    and never refit (the 'trained in another period' variant)."""
+    test = feats[feats.City.isin(test_cities) & feats.origin.between(start, end)].copy()
+    train_pool = feats[feats.City.isin(train_cities)]
     test["pred"] = np.nan
+    model = None
+    if frozen_until is not None:
+        model = fit(train_pool[train_pool.target_date <= frozen_until])
     for month, idx in test.groupby(test.origin.dt.to_period("M")).groups.items():
         refit_origin = month.start_time
-        tr = feats[feats.City.isin(cities) & (feats.target_date <= refit_origin - pd.Timedelta(days=1))]
-        model = fit(tr)
+        if frozen_until is None:
+            tr = train_pool[train_pool.target_date <= refit_origin - pd.Timedelta(days=1)]
+            model = fit(tr)
         test.loc[idx, "pred"] = model.predict(test.loc[idx, FEATURES])
+    return test
+
+
+def add_baselines(test):
+    test["persistence"] = persistence(test)
+    test["seasonal_avg"] = test["clim"]
     return test

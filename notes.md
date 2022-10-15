@@ -52,3 +52,9 @@
   origins. 2732 of 2733 (Lucknow misses one target day).
 - winter/post-monsoon MAE 2-4x monsoon in Delhi and Lucknow. gbm no better than persistence in post-monsoon
   (Delhi) and worse in Lucknow post-monsoon and Chennai summer.
+- Hyderabad as unseen city: model trained on the 3 cities only -> 40% WORSE than persistence (bias +8, it learned
+  dirtier cities). with Hyderabad's own history in training ("adapted") it's equal to persistence (+1%).
+- frozen model (fit once on <= 2017, never refit): worse than persistence in Chennai and Lucknow.
+- lockdown window (25 Mar - 30 Jun) 2020 vs 2018/2019: seasonal avg way too high, gbm advantage gone.
+  just describing the forecasts, not saying what caused anything.
+- only 1 eligible origin with lag1 missing in the test years, so the gap slice says nothing.
