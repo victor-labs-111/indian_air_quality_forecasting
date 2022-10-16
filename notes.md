@@ -61,3 +61,6 @@
 
 ## 2022-10-16
 - results notebook with plots.
+- trace_features.py: what the model sees on two days in a row (Delhi 3 and 4 Nov 2019, the 582 ug/m3 day).
+  the 582 value appears as lag1 only on the 4th. results/feature_trace.txt
+- test: a fitted model gives exactly the same prediction for D when D and later days are changed.

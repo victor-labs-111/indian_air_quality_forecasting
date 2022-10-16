@@ -1,0 +1,37 @@
+Delhi: forecasts issued 18:00 IST on 2019-11-03 and 2019-11-04
+
+daily means in the file (d = day of the value):
+  2019-10-27  pm25= 198.81  hours=24  stations=37   known at 03, known at 04
+  2019-10-28  pm25= 301.39  hours=24  stations=37   known at 03, known at 04
+  2019-10-29  pm25= 287.56  hours=24  stations=37   known at 03, known at 04
+  2019-10-30  pm25= 279.32  hours=24  stations=37   known at 03, known at 04
+  2019-10-31  pm25= 314.32  hours=24  stations=37   known at 03, known at 04
+  2019-11-01  pm25= 388.45  hours=24  stations=37   known at 03, known at 04
+  2019-11-02  pm25= 320.26  hours=24  stations=37   known at 03, known at 04
+  2019-11-03  pm25= 582.28  hours=24  stations=37   incomplete at 03, known at 04
+  2019-11-04  pm25= 272.30  hours=24  stations=37   target of 03, incomplete at 04
+  2019-11-05  pm25= 190.41  hours=24  stations=37   target of 04
+
+features:
+               2019-11-03  2019-11-04
+lag1              320.260     582.280
+lag2              388.450     320.260
+lag3              314.320     388.450
+lag7              198.810     301.390
+mean3             341.010     430.330
+mean7             298.587     353.369
+mean14            212.224     246.812
+mean28            154.552     173.250
+std7               56.640     107.057
+last_obs          320.260     582.280
+age_last            1.000       1.000
+n_obs28            28.000      28.000
+clim              240.326     240.475
+stations_lag1      37.000      37.000
+doy_sin            -0.833      -0.824
+doy_cos             0.553       0.567
+dow                 0.000       1.000
+y                 272.300     190.410
+
+lag1 of the second origin = the value that was still missing for the first one;
+nothing dated on or after the issue day enters either row (except y, the target).

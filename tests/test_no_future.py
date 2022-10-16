@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from aqf import features
+from aqf import backtest, features
 from aqf.features import FEATURES
 
 
@@ -29,6 +29,19 @@ def test_changing_tomorrow_does_not_change_todays_features():
         pd.testing.assert_series_equal(f1.loc[o, FEATURES], f2.loc[o, FEATURES], check_names=False)
     # the next origin does see D
     assert f2.loc[D + pd.Timedelta(days=1), "lag1"] == 9999.0
+
+
+def test_prediction_unchanged_when_future_changes():
+    p = fake_panel()
+    f = features.city_features(p)
+    model = backtest.fit(f[f.target_date <= "2017-06-30"])
+    D = pd.Timestamp("2017-09-10")
+    p2 = p.copy()
+    p2.loc[p2.Date >= D, "pm25"] *= 5
+    f2 = features.city_features(p2)
+    a = model.predict(f.loc[f.origin == D, FEATURES])
+    b = model.predict(f2.loc[f2.origin == D, FEATURES])
+    assert a[0] == b[0]
 
 
 def test_lags_point_at_the_right_days():
