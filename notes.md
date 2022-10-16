@@ -58,3 +58,6 @@
 - lockdown window (25 Mar - 30 Jun) 2020 vs 2018/2019: seasonal avg way too high, gbm advantage gone.
   just describing the forecasts, not saying what caused anything.
 - only 1 eligible origin with lag1 missing in the test years, so the gap slice says nothing.
+
+## 2022-10-16
+- results notebook with plots.
