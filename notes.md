@@ -64,3 +64,8 @@
 - trace_features.py: what the model sees on two days in a row (Delhi 3 and 4 Nov 2019, the 582 ug/m3 day).
   the 582 value appears as lag1 only on the 4th. results/feature_trace.txt
 - test: a fitted model gives exactly the same prediction for D when D and later days are changed.
+
+## 2022-10-18
+- try_ridge.py: ridge on the same features (median impute + scaling), same origins:
+  Chennai 14.30, Delhi 30.50, Lucknow 26.70 (gbm 14.27 / 30.38 / 28.05). so a linear model is about as good,
+  better in Lucknow. the gbm isn't buying much. keeping gbm in the main results for now, should mention it.
