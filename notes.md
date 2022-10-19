@@ -69,3 +69,6 @@
 - try_ridge.py: ridge on the same features (median impute + scaling), same origins:
   Chennai 14.30, Delhi 30.50, Lucknow 26.70 (gbm 14.27 / 30.38 / 28.05). so a linear model is about as good,
   better in Lucknow. the gbm isn't buying much. keeping gbm in the main results for now, should mention it.
+
+## 2022-10-19
+- README + requirements. pinned what I have installed (python 3.10.8).

@@ -19,6 +19,8 @@ FROZEN_UNTIL = "2017-12-31"
 
 panel = data.daily_panel(CITIES + [UNSEEN])
 feats = features.build(panel)
+print("feats", feats.shape)  # debug
+# print(feats[feats.City == UNSEEN].head())
 
 runs = {
     "rolling": backtest.rolling(feats, CITIES, CITIES, START, END),
